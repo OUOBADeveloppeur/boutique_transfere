@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FasoTransfert • Espace de Direction & Suivi Boutique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ÉCRAN D'ACCUEIL DOUX & LUMINEUX -->
+  <div id="authOverlay" class="auth-overlay">
+    <div class="auth-card">
+      <div style="display:flex; align-items:center; gap:16px;">
+        <div class="brand-logo" style="width:56px; height:56px; font-size:22px;">FT</div>
+        <div>
+          <h2 style="font-size:25px; font-weight:700; line-height:1.2;">Bienvenue dans votre espace</h2>
+          <p style="font-size:15px; color:var(--ink-muted); margin-top:4px;">Suivi serein de vos boutiques et caisses Mobile Money</p>
+        </div>
+      </div>
+
+      <div class="brand-pills">
+        <span class="op-pill op-orange"><span class="dot" style="background:var(--orange)"></span>Orange Money</span>
+        <span class="op-pill op-moov"><span class="dot" style="background:var(--moov)"></span>Moov Money</span>
+        <span class="op-pill op-telecel"><span class="dot" style="background:var(--telecel)"></span>Telecel Money</span>
+      </div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label>Votre adresse e-mail</label>
+          <input type="email" id="loginEmail" value="admin@fasotransfert.bf" required />
+        </div>
+        <div class="form-group">
+          <label>Votre code secret</label>
+          <input type="password" id="loginPassword" value="admin123" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; padding:16px; font-size:16px; margin-top:10px;">
+          Ouvrir mon tableau de direction →
+        </button>
+      </form>
+      <p style="font-size:14px; color:var(--ink-muted); text-align:center; margin-top:22px;">
+        Accès rapide pré-rempli : <strong>admin@fasotransfert.bf</strong> • code <strong>admin123</strong>
+      </p>
+    </div>
+  </div>
+
+  <!-- ESPACE PRINCIPAL AÉRÉ -->
+  <div class="app-shell">
+    <!-- BARRE LATÉRALE CLAIRE & APAISANTE -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">FT</div>
+        <div>
+          <div class="brand-title" id="sidebarShopName">FasoTransfert</div>
+          <div class="brand-sub">Direction & Comptabilité</div>
+        </div>
+      </div>
+
+      <div class="nav-section-label">Au quotidien</div>
+      <ul class="nav-list">
+        <li>
+          <button class="nav-btn active" data-view="overview">
+            <span class="nav-btn-left">🌿 Vue d'ensemble</span>
+            <span class="nav-badge" id="navAlertBadge" style="display:none;">0</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-view="transactions">
+            <span class="nav-btn-left">📖 Cahier des opérations</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-view="treasury">
+            <span class="nav-btn-left">🏦 Caisse & Puces marchandes</span>
+          </button>
+        </li>
+      </ul>
+
+      <div class="nav-section-label">Votre réseau humain</div>
+      <ul class="nav-list">
+        <li>
+          <button class="nav-btn" data-view="agents">
+            <span class="nav-btn-left">🤝 Boutiques & Gérants</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-view="customers">
+            <span class="nav-btn-left">🪪 Carnet des clients</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-view="settings">
+            <span class="nav-btn-left">⚙️ Réglages & Opérateurs</span>
+          </button>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="sync-status-box">
+          <div style="display:flex; align-items:center;">
+            <span class="status-dot" id="syncDot"></span>
+            <strong id="syncModeLabel" style="font-size:14.5px;">Liaison mobile active</strong>
+          </div>
+          <div style="color:var(--ink-muted); margin-top:5px; font-size:13px;" id="syncSubText">
+            Connecté aux téléphones des gérants
+          </div>
+        </div>
+        <button class="btn btn-outline" id="logoutBtn" style="width:100%;">
+          🔒 Fermer ma session
+        </button>
+      </div>
+    </aside>
+
+    <!-- ZONE DE TRAVAIL RESPIRANTE -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="greeting-block">
+          <h1 id="topGreeting">Bonjour 👋</h1>
+          <p id="topSubMood">Prenez le pouls de vos boutiques en toute tranquillité.</p>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="global-search">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="globalSearchInput" placeholder="Rechercher un client, un numéro..." />
+          </div>
+          <button class="btn-icon" id="togglePrivacyBtn" title="Masquer ou afficher les montants">👁️</button>
+          <button class="btn-icon" id="toggleThemeBtn" title="Ambiance claire ou nuit douce">🌙</button>
+          <button class="btn btn-outline" id="exportReportBtn">📤 Bilan à partager</button>
+          <button class="btn btn-primary" id="newTxTopBtn">+ Nouvelle opération</button>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <!-- =========================================================
+             VUE 1 : VUE D'ENSEMBLE APAISÉE
+        ========================================================== -->
+        <section id="view-overview" class="view-section active">
+          <div id="overviewAlertBanner"></div>
+
+          <div class="kpi-grid" id="overviewKpis"></div>
+
+          <!-- Les 4 coffres lumineux et lisibles -->
+          <div class="section-head">
+            <div>
+              <h2>Vos disponibilités en ce moment</h2>
+              <p>L'argent liquide dans le tiroir et les soldes disponibles sur vos trois puces marchandes</p>
+            </div>
+            <button class="btn btn-outline" onclick="switchView('treasury')">Gérer les recharges →</button>
+          </div>
+          <div class="operators-grid" id="overviewWalletsGrid"></div>
+
+          <!-- Graphiques aérés -->
+          <div class="analytics-grid">
+            <div class="card">
+              <div class="section-head">
+                <div>
+                  <h2>Rythme des 7 derniers jours</h2>
+                  <p>Comparaison douce entre les dépôts et les retraits des clients</p>
+                </div>
+                <div style="display:flex; gap:18px; font-size:14px; font-weight:600;">
+                  <span style="color:var(--deposit);">● Dépôts clients</span>
+                  <span style="color:var(--withdrawal);">● Retraits clients</span>
+                </div>
+              </div>
+              <div id="sevenDaysChartContainer" style="width:100%; min-height:250px; padding-top:8px;"></div>
+            </div>
+
+            <div class="card">
+              <div class="section-head">
+                <div>
+                  <h2>Répartition par réseau</h2>
+                  <p>Part d'activité et gains par opérateur</p>
+                </div>
+              </div>
+              <div id="operatorDonutContainer"></div>
+            </div>
+          </div>
+
+          <!-- Derniers passages -->
+          <div class="card">
+            <div class="section-head">
+              <div>
+                <h2>Derniers clients accueillis</h2>
+                <p>Cliquez sur une ligne pour consulter la fiche complète ou corriger une erreur</p>
+              </div>
+              <button class="btn btn-outline" onclick="switchView('transactions')">Ouvrir tout le cahier →</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Moment</th>
+                    <th>Nature</th>
+                    <th>Opérateur</th>
+                    <th>Client & téléphone</th>
+                    <th>Boutique</th>
+                    <th>Pièce CNIB</th>
+                    <th>Montant</th>
+                    <th>Gain boutique</th>
+                  </tr>
+                </thead>
+                <tbody id="recentTxTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             VUE 2 : CAHIER DES OPÉRATIONS
+        ========================================================== -->
+        <section id="view-transactions" class="view-section">
+          <div class="card">
+            <div class="section-head">
+              <div>
+                <h2>Cahier complet des opérations</h2>
+                <p>Retrouvez facilement chaque dépôt ou retrait, exportez vers Excel ou imprimez vos journaux</p>
+              </div>
+              <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                <button class="btn btn-outline" id="exportCsvBtn">📥 Télécharger Excel (.csv)</button>
+                <button class="btn btn-outline" onclick="window.print()">🖨️ Imprimer la page</button>
+                <button class="btn btn-primary" onclick="openNewTxModal()">+ Enregistrer une opération</button>
+              </div>
+            </div>
+
+            <div class="filters-bar">
+              <input type="text" id="txSearchInput" class="input-control" placeholder="Nom d'un client, numéro, référence..." style="min-width:290px;" />
+              <select id="txNetworkFilter" class="input-control">
+                <option value="all">Tous les réseaux</option>
+                <option value="orange">Orange Money</option>
+                <option value="moov">Moov Money</option>
+                <option value="telecel">Telecel Money</option>
+              </select>
+              <select id="txTypeFilter" class="input-control">
+                <option value="all">Dépôts et retraits</option>
+                <option value="deposit">Dépôts uniquement</option>
+                <option value="withdrawal">Retraits uniquement</option>
+              </select>
+              <select id="txAuditFilter" class="input-control">
+                <option value="all">Toutes les situations</option>
+                <option value="missing_kyc">Pièce CNIB à compléter</option>
+                <option value="cancelled">Opérations annulées</option>
+              </select>
+              <select id="txAgentFilter" class="input-control">
+                <option value="all">Toutes les boutiques</option>
+              </select>
+            </div>
+
+            <div id="txSummaryStrip" style="display:flex; gap:28px; flex-wrap:wrap; padding:18px 24px; background:var(--surface-soft); border-radius:18px; margin-bottom:24px; font-size:15px;"></div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Date et heure</th>
+                    <th>Référence</th>
+                    <th>Opération</th>
+                    <th>Réseau</th>
+                    <th>Client</th>
+                    <th>Servi par</th>
+                    <th>Identité CNIB</th>
+                    <th>Montant</th>
+                    <th>Effet en caisse</th>
+                    <th>Fiche</th>
+                  </tr>
+                </thead>
+                <tbody id="fullTxTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             VUE 3 : CAISSE & PUCES MARCHANDES
+        ========================================================== -->
+        <section id="view-treasury" class="view-section">
+          <div class="section-head">
+            <div>
+              <h2>Caisse espèces & Puces marchandes</h2>
+              <p>Équilibrez vos espèces avec le grossiste, rechargez vos flottes et faites le pointage du soir</p>
+            </div>
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="openTreasuryModal('rebalanceCashToUv')">🔄 Échanger Cash ↔ Flotte</button>
+              <button class="btn btn-deposit" onclick="openTreasuryModal('uvTopUp')">📲 Recharger une puce</button>
+              <button class="btn btn-outline" onclick="openTreasuryModal('cashInjection')">💵 Entrée / Sortie d'espèces</button>
+              <button class="btn btn-withdrawal" onclick="openClosureModal()">✅ Pointage du soir</button>
+            </div>
+          </div>
+
+          <div class="operators-grid" id="treasuryWalletsGrid"></div>
+
+          <div class="analytics-grid">
+            <div class="card">
+              <div class="section-head">
+                <div>
+                  <h2>Historique des mouvements de caisse</h2>
+                  <p>Toutes les recharges chez le grossiste, apports et sorties d'espèces</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Mouvement</th>
+                      <th>Coffre / Réseau</th>
+                      <th>Explication</th>
+                      <th>Fait par</th>
+                      <th>Montant</th>
+                    </tr>
+                  </thead>
+                  <tbody id="treasuryMovementsBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="section-head">
+                <div>
+                  <h2>Pointages de fin de journée</h2>
+                  <p>Vérification entre la caisse calculée et les billets comptés</p>
+                </div>
+              </div>
+              <div id="closuresListContainer"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             VUE 4 : BOUTIQUES & GÉRANTS
+        ========================================================== -->
+        <section id="view-agents" class="view-section">
+          <div class="section-head">
+            <div>
+              <h2>Vos boutiques & gérants de guichet</h2>
+              <p>Accompagnez votre équipe, suivez l'activité de chaque point de vente et gérez leurs accès</p>
+            </div>
+            <button class="btn btn-primary" onclick="openAgentModal()">+ Accueillir un nouveau gérant</button>
+          </div>
+
+          <div class="agents-grid" id="agentsGridContainer"></div>
+        </section>
+
+        <!-- =========================================================
+             VUE 5 : CARNET DES CLIENTS & CNIB
+        ========================================================== -->
+        <section id="view-customers" class="view-section">
+          <div class="card">
+            <div class="section-head">
+              <div>
+                <h2>Carnet des clients & pièces d'identité</h2>
+                <p>Vos clients réguliers sont reconnus automatiquement avec leurs références CNIB</p>
+              </div>
+              <input type="text" id="customerSearchInput" class="input-control" placeholder="Chercher un nom, téléphone ou N° CNIB..." style="min-width:300px;" />
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Nom du client</th>
+                    <th>Téléphone</th>
+                    <th>Réseau préféré</th>
+                    <th>Numéro CNIB</th>
+                    <th>État du dossier</th>
+                    <th>Fidélité</th>
+                    <th>Total échangé</th>
+                    <th>Dernier passage</th>
+                  </tr>
+                </thead>
+                <tbody id="customersTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             VUE 6 : RÉGLAGES & OPÉRATEURS
+        ========================================================== -->
+        <section id="view-settings" class="view-section">
+          <div class="section-head">
+            <div>
+              <h2>Réglages des opérateurs & de votre enseigne</h2>
+              <p>Adaptez vos seuils d'alerte, vos commissions et vos codes USSD en toute simplicité</p>
+            </div>
+          </div>
+
+          <div id="operatorsConfigContainer" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); gap:26px; margin-bottom:38px;"></div>
+
+          <div class="analytics-grid">
+            <div class="card">
+              <div class="section-head">
+                <div>
+                  <h2>Informations de votre entreprise</h2>
+                  <p>Personnalisez le nom affiché sur vos bilans et le seuil de vérification CNIB</p>
+                </div>
+              </div>
+              <form id="generalSettingsForm">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Nom de votre enseigne</label>
+                    <input type="text" id="setShopName" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Votre nom & prénom</label>
+                    <input type="text" id="setOwnerName" required />
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Montant à partir duquel demander la CNIB (FCFA)</label>
+                    <input type="number" id="setCnibThreshold" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Code secret d'accès à cet espace</label>
+                    <input type="text" id="setAdminPin" required />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Enregistrer mes préférences</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="section-head">
+                <div>
+                  <h2>Sauvegarde & Démarrage réel</h2>
+                  <p>Gardez une copie de sécurité sur votre ordinateur ou lancez votre vraie comptabilité</p>
+                </div>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:16px;">
+                <button class="btn btn-outline" id="backupJsonBtn" style="justify-content:flex-start; padding:16px 20px;">
+                  💾 Télécharger une copie de sauvegarde (.json)
+                </button>
+                <label class="btn btn-outline" style="justify-content:flex-start; padding:16px 20px; cursor:pointer;">
+                  📂 Importer une sauvegarde existante (.json)
+                  <input type="file" id="restoreJsonInput" accept=".json" style="display:none;" />
+                </label>
+                <button class="btn btn-danger" onclick="openFreshStartModal()" style="justify-content:flex-start; padding:16px 20px;">
+                  🌱 Remettre à zéro et démarrer avec mes vrais soldes
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- TIROIR LATÉRAL & FENÊTRES MODALES -->
+  <div id="backdrop" class="backdrop"></div>
+  <aside id="txDrawer" class="drawer"></aside>
+  <div id="dynamicModal" class="modal"></div>
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

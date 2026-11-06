@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 
 class TransactionTile extends StatelessWidget {
   final String title;
@@ -7,6 +8,10 @@ class TransactionTile extends StatelessWidget {
   final bool isCredit;
   final Color networkColor;
   final String networkInitial;
+  final String? badgeText;
+  final bool hasKyc;
+  final bool isCancelled;
+  final String? commissionText;
   final VoidCallback? onTap;
 
   const TransactionTile({
@@ -17,48 +22,49 @@ class TransactionTile extends StatelessWidget {
     required this.isCredit,
     required this.networkColor,
     required this.networkInitial,
+    this.badgeText,
+    this.hasKyc = false,
+    this.isCancelled = false,
+    this.commissionText,
     this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
+    final statusColor = isCancelled
+        ? AppColors.inkSubtle
+        : (isCredit ? AppColors.deposit : AppColors.withdrawal);
+
     return Container(
-      margin: const EdgeInsets.only(bottom: 12),
+      margin: const EdgeInsets.only(bottom: 16),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withOpacity(0.05),
-            spreadRadius: 1,
-            blurRadius: 4,
-            offset: const Offset(0, 2),
-          ),
-        ],
+        color: isCancelled ? AppColors.surfaceWarm : AppColors.surface,
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: AppColors.border),
       ),
       child: Material(
         color: Colors.transparent,
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(22),
           child: Padding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 18),
             child: Row(
               children: [
                 Container(
-                  width: 48,
-                  height: 48,
+                  width: 52,
+                  height: 52,
                   decoration: BoxDecoration(
-                    color: networkColor.withOpacity(0.1),
-                    borderRadius: BorderRadius.circular(12),
+                    color: networkColor.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(16),
                   ),
                   child: Center(
                     child: Text(
                       networkInitial,
                       style: TextStyle(
                         color: networkColor,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 20,
+                        fontWeight: FontWeight.w800,
+                        fontSize: 21,
                       ),
                     ),
                   ),
@@ -68,31 +74,87 @@ class TransactionTile extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        title,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 15,
-                        ),
+                      Row(
+                        children: [
+                          Flexible(
+                            child: Text(
+                              title,
+                              style: TextStyle(
+                                fontWeight: FontWeight.w700,
+                                fontSize: 16,
+                                color: isCancelled
+                                    ? AppColors.inkSubtle
+                                    : AppColors.ink,
+                                decoration: isCancelled
+                                    ? TextDecoration.lineThrough
+                                    : null,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          if (hasKyc) ...[
+                            const SizedBox(width: 8),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 3,
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppColors.depositSoft,
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: const Text(
+                                'CNIB ✓',
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppColors.deposit,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ],
                       ),
-                      const SizedBox(height: 4),
+                      const SizedBox(height: 6),
                       Text(
                         subtitle,
-                        style: TextStyle(
-                          color: Colors.grey[600],
-                          fontSize: 12,
+                        style: const TextStyle(
+                          color: AppColors.inkMuted,
+                          fontSize: 13.8,
                         ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ],
                   ),
                 ),
-                Text(
-                  amount,
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 15,
-                    color: isCredit ? Colors.green[700] : Colors.red[700],
-                  ),
+                const SizedBox(width: 12),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(
+                      amount,
+                      style: TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 16,
+                        color: statusColor,
+                        decoration:
+                            isCancelled ? TextDecoration.lineThrough : null,
+                      ),
+                    ),
+                    const SizedBox(height: 5),
+                    Text(
+                      isCancelled
+                          ? 'Annulée'
+                          : (isCredit ? 'Dépôt client' : 'Retrait client'),
+                      style: const TextStyle(
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.inkMuted,
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),

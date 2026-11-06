@@ -1,19 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../providers/app_provider.dart';
+import '../../theme/app_theme.dart';
 import '../../widgets/new_transaction_sheet.dart';
-import 'home_tab.dart';
-import '../transactions/transactions_tab.dart';
 import '../networks/networks_tab.dart';
 import '../profile/profile_tab.dart';
+import '../transactions/transactions_tab.dart';
+import 'home_tab.dart';
 
-class DashboardScreen extends StatefulWidget {
+class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
-
-  @override
-  State<DashboardScreen> createState() => _DashboardScreenState();
-}
-
-class _DashboardScreenState extends State<DashboardScreen> {
-  int _selectedIndex = 0;
 
   static const List<Widget> _pages = <Widget>[
     HomeTab(),
@@ -22,66 +18,77 @@ class _DashboardScreenState extends State<DashboardScreen> {
     ProfileTab(),
   ];
 
-  void _onItemTapped(int index) {
-    setState(() {
-      _selectedIndex = index;
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
+    final provider = Provider.of<AppProvider>(context);
+    final currentIdx = provider.dashboardTabIndex.clamp(0, _pages.length - 1);
+
     return Scaffold(
-      backgroundColor: Theme.of(context).colorScheme.background,
+      backgroundColor: AppColors.background,
       body: SafeArea(
-        child: _pages.elementAt(_selectedIndex),
+        child: _pages[currentIdx],
       ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _selectedIndex,
-        onDestinationSelected: _onItemTapped,
-        backgroundColor: Colors.white,
-        destinations: const <NavigationDestination>[
-          NavigationDestination(
-            icon: Icon(Icons.dashboard_outlined),
-            selectedIcon: Icon(Icons.dashboard),
-            label: 'Tableau de bord',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.receipt_long_outlined),
-            selectedIcon: Icon(Icons.receipt_long),
-            label: 'Transactions',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.cell_wifi_outlined),
-            selectedIcon: Icon(Icons.cell_wifi),
-            label: 'Réseaux',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.person_outline),
-            selectedIcon: Icon(Icons.person),
-            label: 'Profil',
-          ),
-        ],
-      ),
-      floatingActionButton: _selectedIndex == 0 
-          ? FloatingActionButton(
+      floatingActionButton: currentIdx == 0
+          ? FloatingActionButton.extended(
               onPressed: () {
-                _showNewTransactionModal(context);
+                showModalBottomSheet(
+                  context: context,
+                  isScrollControlled: true,
+                  backgroundColor: Colors.transparent,
+                  builder: (_) => const NewTransactionSheet(),
+                );
               },
-              backgroundColor: Theme.of(context).colorScheme.primary,
+              backgroundColor: AppColors.primary,
               foregroundColor: Colors.white,
-              child: const Icon(Icons.add),
+              elevation: 4,
+              icon: const Icon(Icons.add_rounded),
+              label: const Text(
+                'Opération',
+                style: TextStyle(fontWeight: FontWeight.w800),
+              ),
             )
           : null,
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-    );
-  }
-
-  void _showNewTransactionModal(BuildContext context) {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (context) => const NewTransactionSheet(),
+      bottomNavigationBar: Container(
+        decoration: const BoxDecoration(
+          border: Border(top: BorderSide(color: AppColors.border)),
+        ),
+        child: NavigationBar(
+          selectedIndex: currentIdx,
+          onDestinationSelected: provider.setDashboardTab,
+          backgroundColor: AppColors.surface,
+          indicatorColor: AppColors.primary.withValues(alpha: 0.12),
+          height: 68,
+          destinations: [
+            const NavigationDestination(
+              icon: Icon(Icons.storefront_outlined),
+              selectedIcon:
+                  Icon(Icons.storefront_rounded, color: AppColors.primary),
+              label: 'Guichet',
+            ),
+            const NavigationDestination(
+              icon: Icon(Icons.receipt_long_outlined),
+              selectedIcon:
+                  Icon(Icons.receipt_long_rounded, color: AppColors.primary),
+              label: 'Registre',
+            ),
+            NavigationDestination(
+              icon: Badge(
+                isLabelVisible: provider.lowBalanceNetworks.isNotEmpty,
+                child: const Icon(Icons.sim_card_outlined),
+              ),
+              selectedIcon:
+                  const Icon(Icons.sim_card_rounded, color: AppColors.primary),
+              label: 'Réseaux',
+            ),
+            const NavigationDestination(
+              icon: Icon(Icons.person_outline_rounded),
+              selectedIcon:
+                  Icon(Icons.person_rounded, color: AppColors.primary),
+              label: 'Profil',
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
